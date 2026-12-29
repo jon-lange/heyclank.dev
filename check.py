@@ -84,7 +84,7 @@ for page in pages.values():
     if weight > FIRST_LOAD:
         page.say(f"weighs {weight} bytes")
 
-for path in ROOT.glob("media/*.mp4"):
+for path in ROOT.glob("media/**/*.mp4"):
     if path.stat().st_size > (FILM if path.stem == "film" else CLIP):
         problems.append(f"{path.name} is too heavy")
 for name in ("style.css", "play.js"):

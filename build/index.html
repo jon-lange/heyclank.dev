@@ -30,15 +30,153 @@
 <li><a href="https://github.com/jon-lange/clank-bot#meet-him-on-your-mac">Meet him on your Mac</a><span>Free, no robot needed</span></li>
 <li><a href="https://github.com/jon-lange/clank-bot/blob/main/hardware/README.md#main-parts">Buy the parts</a><span>About $340 for the electronics</span></li>
 <li><a href="https://github.com/jon-lange/clank-bot/blob/main/hardware/README.md#print">Print the body</a><span>About 350 g of black PETG</span></li>
-<li><a href="https://github.com/jon-lange/clank-bot/blob/main/hardware/README.md#wiring">Wire him</a><span>Check the motor power first</span></li>
+<li><a href="#guides">Put him together</a><span>19 steps, each with a short clip</span></li>
 <li><a href="https://github.com/jon-lange/clank-bot/blob/main/docs/setup.md">Put the software on the robot</a><span>He starts by himself</span></li>
 </ul>
 </section>
 <section class="guides" id="guides">
 <h2>Step-by-step guides</h2>
-<p class="lead">Guides are being made and checked now.</p>
-<p>They are short animations made from the real part files, one for each step. Nobody has finished this version yet, so a step only counts as checked once somebody has done it with real parts.</p>
-<p>Until then, follow the <a href="https://github.com/jon-lange/clank-bot/blob/main/hardware/README.md">written instructions</a>. Found something that doesn’t fit? <a href="https://github.com/jon-lange/clank-bot/issues">Tell us</a>.</p>
+<p class="lead">You have the parts and the printed pieces. Start here.</p>
+<p><strong>These steps are drafts.</strong> The clips are made from the real part files, and nobody has finished this version yet. Something wrong or unclear? <a href="https://github.com/jon-lange/clank-bot/issues">Tell us</a>.</p>
+<ul class="rules"><li><strong>6 volts goes to the motors only.</strong> Never to the Pi, never to a power pin on the motor board.</li><li><strong>Unplug everything before you move a wire.</strong></li><li><strong>Follow the order.</strong> Some screws cannot be reached later.</li></ul>
+<nav class="toc" aria-label="Steps">
+<div><h3>Electronics on the table</h3><ol start="1"><li><a href="#step-1">Build the brain</a></li><li><a href="#step-2">Solder the pins on</a></li><li><a href="#step-3">Wire the power socket</a></li><li><a href="#step-4">Check the 6 volts</a></li><li><a href="#step-5">Plug in the motor board</a></li><li><a href="#step-6">Try the motors on the table</a></li></ol></div>
+<div><h3>The base and body</h3><ol start="7"><li><a href="#step-7">Melt in the brass inserts</a></li><li><a href="#step-8">Weigh down the base</a></li><li><a href="#step-9">Fit the speaker</a></li><li><a href="#step-10">Fit the ears and the fuse</a></li><li><a href="#step-11">Fit the neck and turning motor</a></li><li><a href="#step-12">Put the body together</a></li><li><a href="#step-13">Bring the cables up the neck</a></li></ol></div>
+<div><h3>The head</h3><ol start="14"><li><a href="#step-14">Fit the nodding motor</a></li><li><a href="#step-15">Build up the head frame</a></li><li><a href="#step-16">Build the head front</a></li><li><a href="#step-17">Join the head front to the frame</a></li><li><a href="#step-18">Plug in the head</a></li><li><a href="#step-19">Close him up</a></li></ol></div>
+</nav>
+<article class="step" id="step-1">
+<video src="../media/guide/01-build-the-brain.mp4" poster="../media/guide/01-build-the-brain.jpg" width="960" height="540" preload="none" muted loop playsinline controls data-play aria-label="Step 1: Build the brain"></video>
+<div><h3>1. Build the brain</h3>
+<p class="need"><strong>You need:</strong> Raspberry Pi 5, Active Cooler, memory card with the software on it, HyperPixel screen, Pi power supply.</p>
+<ol><li>Take the backing off the pads under the cooler</li><li>Push both white pins down until they click</li><li>Plug the small fan cable into the socket by the USB ports</li><li>Slide in the card with his software, gold contacts facing the board</li><li>Line up all 40 pins and press the screen on, gently and straight</li><li>Connect power. Clank wakes up and shows you what is missing</li></ol>
+<p class="watch">Put the software on the card first: <a href="https://github.com/jon-lange/clank-bot/blob/main/docs/setup.md">setup</a>. Leave the power off until the last picture.</p></div>
+</article>
+<article class="step" id="step-2">
+<video src="../media/guide/02-solder-the-pins-on.mp4" poster="../media/guide/02-solder-the-pins-on.jpg" width="960" height="540" preload="none" muted loop playsinline controls data-play aria-label="Step 2: Solder the pins on"></video>
+<div><h3>2. Solder the pins on</h3>
+<p class="need"><strong>You need:</strong> Motor board (ItsyBitsy), its two pin rows, breadboard, soldering iron, solder.</p>
+<ol><li>Push both pin rows into a breadboard, long side down</li><li>Lay the board on the short pins, parts facing up</li><li>Hold the tip on the pin and its ring for two seconds</li><li>Feed in a little solder until it makes a small shiny cone</li><li>Do the corners first, then all 28. Let each one cool</li><li>No solder may touch two pins. If it does, melt it and wipe it away</li></ol>
+<p class="watch">The tip is about 350 °C. Put the iron back in its stand every time, and open a window.</p></div>
+</article>
+<article class="step" id="step-3">
+<video src="../media/guide/03-wire-the-power-socket.mp4" poster="../media/guide/03-wire-the-power-socket.jpg" width="960" height="540" preload="none" muted loop playsinline controls data-play aria-label="Step 3: Wire the power socket"></video>
+<div><h3>3. Wire the power socket</h3>
+<p class="need"><strong>You need:</strong> Power socket and its printed plate, 3 A fuse holder, red and black wire, heat-shrink, soldering iron, multimeter.</p>
+<ol><li>Push the socket through its plate and screw the nut on the back</li><li>Find plus: it is the tab that beeps with the pin in the middle</li><li>Slide heat-shrink onto the wires first. Then solder red to plus</li><li>Slide the tubing over each joint and warm it until it grips</li><li>Put the 3 A fuse into the red wire, before anything else</li><li>Split both wires in two: one red and one black for each motor</li><li>Two more thin black wires: one for G, one for the button</li></ol>
+<p class="watch">Slide the tubing on before you solder. It does not fit over the joint afterwards. The adapter stays unplugged.</p></div>
+</article>
+<article class="step" id="step-4">
+<video src="../media/guide/04-check-the-6-volts.mp4" poster="../media/guide/04-check-the-6-volts.jpg" width="960" height="540" preload="none" muted loop playsinline controls data-play aria-label="Step 4: Check the 6 volts"></video>
+<div><h3>4. Check the 6 volts</h3>
+<p class="need"><strong>You need:</strong> Multimeter, 6 V adapter, the wires from step 3.</p>
+<ol><li>Unplug everything. Turn the dial to beep</li><li>Touch both ends. It must stay silent: a beep means a short circuit</li><li>Turn the dial to V with the straight line</li><li>Plug in only the 6 V adapter. No motors yet</li><li>About 6.0 is right. Above 6.3, stop: do not use that adapter</li><li>A minus sign means plus and minus are swapped. Fix that first</li></ol>
+<p class="watch">Do this before you connect a motor. A wrong adapter breaks both motors at once.</p></div>
+</article>
+<article class="step" id="step-5">
+<video src="../media/guide/05-plug-in-the-motor-board.mp4" poster="../media/guide/05-plug-in-the-motor-board.jpg" width="960" height="540" preload="none" muted loop playsinline controls data-play aria-label="Step 5: Plug in the motor board"></video>
+<div><h3>5. Plug in the motor board</h3>
+<p class="need"><strong>You need:</strong> Motor board, thin jumper wires.</p>
+<ol><li>Hold it with the USB socket on your right</li><li>Count along the row nearest you: BAT, G, USB, 13, 12, 11, 10, 9</li><li>Minus goes on G. Check it twice: its neighbors carry power</li><li>11 is the button</li><li>10 is the nodding motor, in his head</li><li>9 is the turning motor, in his body</li><li>Only thin signal wires and minus go here. Never the 6 volts</li></ol>
+<p class="watch">Count twice. One pin too far is a power pin.</p></div>
+</article>
+<article class="step" id="step-6">
+<video src="../media/guide/06-try-the-motors-on-the-table.mp4" poster="../media/guide/06-try-the-motors-on-the-table.jpg" width="960" height="540" preload="none" muted loop playsinline controls data-play aria-label="Step 6: Try the motors on the table"></video>
+<div><h3>6. Try the motors on the table</h3>
+<p class="need"><strong>You need:</strong> Both motors, the wires from steps 3 and 5, Micro USB cable.</p>
+<ol><li>Everything unplugged. Both motors bare: no arms on them yet</li><li>Plus: socket, then fuse, then the red wire of both motors</li><li>Minus: socket to the brown wire of both motors, and to G</li><li>Orange is the signal: turning motor to 9, nodding motor to 10</li><li>6 volts goes to the motors only. Never to this board, never to the Pi</li><li>Plug in USB, then the 6 V. Run the motor test</li><li>Buzzing, hot or nothing? Pull the 6 V plug, then check each wire</li></ol>
+<p class="watch">Stop the software first: <code>sudo systemctl stop clank</code>. Then run <code>target/release/clank motors try</code>. Fingers away from the gears.</p></div>
+</article>
+<article class="step" id="step-7">
+<video src="../media/guide/07-melt-in-the-brass-inserts.mp4" poster="../media/guide/07-melt-in-the-brass-inserts.jpg" width="960" height="540" preload="none" muted loop playsinline controls data-play aria-label="Step 7: Melt in the brass inserts"></video>
+<div><h3>7. Melt in the brass inserts</h3>
+<p class="need"><strong>You need:</strong> 16 M3 and 7 M2.5 brass inserts up to 4 mm long, soldering iron.</p>
+<ol><li>Stand an insert in its hole, narrow end down</li><li>Iron at about 230 °C. Rest it on the brass. Do not push</li><li>Stop when it is level. Let it cool before you touch it</li><li>16 big ones (M3): four each in body, crown, frame and head front</li><li>7 small ones (M2.5): four in the crown, two in the body, one in the neck</li></ol>
+<p class="watch">Try one in a spare print first. The model has 4 mm holes, and inserts differ between sellers. Two small holes in the crown stay empty.</p></div>
+</article>
+<article class="step" id="step-8">
+<video src="../media/guide/08-weigh-down-the-base.mp4" poster="../media/guide/08-weigh-down-the-base.jpg" width="960" height="540" preload="none" muted loop playsinline controls data-play aria-label="Step 8: Weigh down the base"></video>
+<div><h3>8. Weigh down the base</h3>
+<p class="need"><strong>You need:</strong> Foot, deck, 56 steel wheel weights, 1 mm foam, four M2.5 x 8 screws, eight rubber feet.</p>
+<ol><li>Stick in 56 steel weights: two layers of 28</li><li>Lay thin foam on top, then the deck</li><li>Screw it down: four M2.5 x 8 screws</li><li>Turn it over and stick on eight rubber feet</li></ol>
+<p class="watch">Pack the steel tight, right up to the deck. It keeps him from tipping over.</p></div>
+</article>
+<article class="step" id="step-9">
+<video src="../media/guide/09-fit-the-speaker.mp4" poster="../media/guide/09-fit-the-speaker.jpg" width="960" height="540" preload="none" muted loop playsinline controls data-play aria-label="Step 9: Fit the speaker"></video>
+<div><h3>9. Fit the speaker</h3>
+<p class="need"><strong>You need:</strong> Speaker, its hood and clamp, 1 mm foam, four M2.5 x 5 screws.</p>
+<ol><li>Screw the speaker hood down: two M2.5 x 5 screws</li><li>Stick thin foam on it, with a hole for the speaker cone</li><li>Set the speaker against the foam, cone facing the slots</li><li>Slide the clamp against its back and tighten its two screws</li></ol>
+<p class="watch">Nothing may touch the speaker cone.</p></div>
+</article>
+<article class="step" id="step-10">
+<video src="../media/guide/10-fit-the-ears-and-the-fuse.mp4" poster="../media/guide/10-fit-the-ears-and-the-fuse.jpg" width="960" height="540" preload="none" muted loop playsinline controls data-play aria-label="Step 10: Fit the ears and the fuse"></video>
+<div><h3>10. Fit the ears and the fuse</h3>
+<p class="need"><strong>You need:</strong> Sound board (reSpeaker Lite), its holder, fuse tray, the fuse from step 3, two M2 x 6 and two M2.5 x 6 screws, foam tape.</p>
+<ol><li>Screw the sound board to its holder: two M2 x 6 screws</li><li>Set it on the deck, with its microphones facing out</li><li>Put the fuse tray on its foot. Two M2.5 x 6 screws hold both</li><li>Stick the fuse on top with foam tape</li><li>Push the speaker plug into its socket. It fits one way only</li></ol>
+<p class="watch">Using a USB microphone and speaker for now? Skip the sound board and fit only the fuse tray.</p></div>
+</article>
+<article class="step" id="step-11">
+<video src="../media/guide/11-fit-the-neck-and-turning-motor.mp4" poster="../media/guide/11-fit-the-neck-and-turning-motor.jpg" width="960" height="540" preload="none" muted loop playsinline controls data-play aria-label="Step 11: Fit the neck and turning motor"></video>
+<div><h3>11. Fit the neck and turning motor</h3>
+<p class="need"><strong>You need:</strong> Crown, neck post, turning motor, its carrier and its arm, five M2.5 x 8 screws, a screwdriver with a shaft up to 4 mm.</p>
+<ol><li>Turn the neck sideways and lower it into the crown</li><li>Now turn it to face front. The crown holds it down</li><li>Fit the stop screw (M2.5 x 8) from above, with a thin screwdriver</li><li>Drop the motor into its carrier. No screws in its ears</li><li>Screw its arm on, pointing to the front. Do not twist the motor</li><li>Slide it into the crown and fix it with four M2.5 x 8 screws</li></ol>
+<p class="watch">Let the motor test put the motor in the middle before you fit the arm. After that, never twist it by hand.</p></div>
+</article>
+<article class="step" id="step-12">
+<video src="../media/guide/12-put-the-body-together.mp4" poster="../media/guide/12-put-the-body-together.jpg" width="960" height="540" preload="none" muted loop playsinline controls data-play aria-label="Step 12: Put the body together"></video>
+<div><h3>12. Put the body together</h3>
+<p class="need"><strong>You need:</strong> Body, button and its plate, power socket and its plate, crown, four M2.5 x 6 and four M3 x 8 screws.</p>
+<ol><li>Push the button through its plate and tighten its nut</li><li>Fit it from inside, pushing outward. Two M2.5 x 6 screws</li><li>The power socket goes in from outside, wires first</li><li>Set the crown on top. The neck faces the button side</li><li>Four M3 x 8 screws hold it, from below</li></ol>
+<p class="watch">The upper button screw is hard to reach. You need a screwdriver shorter than 80 mm.</p></div>
+</article>
+<article class="step" id="step-13">
+<video src="../media/guide/13-bring-the-cables-up-the-neck.mp4" poster="../media/guide/13-bring-the-cables-up-the-neck.jpg" width="960" height="540" preload="none" muted loop playsinline controls data-play aria-label="Step 13: Bring the cables up the neck"></video>
+<div><h3>13. Bring the cables up the neck</h3>
+<p class="need"><strong>You need:</strong> Neck cover, Pi power cable, sound cable, four thin wires, four M3 x 8 screws.</p>
+<ol><li>Pi power cable: in at the low opening, then up through the crown</li><li>Send the sound cable down: its small USB-C end goes into the base</li><li>Then four thin wires: 6 V, minus, turn signal and button</li><li>Slip the cables into the gap in the cover, then press it down</li><li>Leave about 5 cm of loose cable, then turn the neck both ways</li><li>Join the plugs in the base: sound USB, turning motor, button, power</li><li>Close the base: four M3 x 8 screws from below</li></ol>
+<p class="watch">Everything unplugged. Mark both ends of each thin wire with tape before it goes in. Cover every 6 volt joint with heat-shrink.</p></div>
+</article>
+<article class="step" id="step-14">
+<video src="../media/guide/14-fit-the-nodding-motor.mp4" poster="../media/guide/14-fit-the-nodding-motor.jpg" width="960" height="540" preload="none" muted loop playsinline controls data-play aria-label="Step 14: Fit the nodding motor"></video>
+<div><h3>14. Fit the nodding motor</h3>
+<p class="need"><strong>You need:</strong> Nodding motor, its holder, its arm and its own bag of screws.</p>
+<ol><li>Slide the second motor into its holder from the front, then across</li><li>Two small screws from its own bag hold it by the ears</li><li>Screw its arm on, pointing straight down. Do not twist it</li><li>Push it sideways onto the neck. The arm drops into its slot</li></ol>
+<p class="watch">Same as the first motor: middle position first, then the arm, then no twisting.</p></div>
+</article>
+<article class="step" id="step-15">
+<video src="../media/guide/15-build-up-the-head-frame.mp4" poster="../media/guide/15-build-up-the-head-frame.jpg" width="960" height="540" preload="none" muted loop playsinline controls data-play aria-label="Step 15: Build up the head frame"></video>
+<div><h3>15. Build up the head frame</h3>
+<p class="need"><strong>You need:</strong> Head frame, motor board tray and its two bars, cable spool, eight M2.5 x 8 screws and one x 12, 1 mm foam.</p>
+<ol><li>Bring the frame in from the front</li><li>One M2.5 x 8 screw on the free side: he nods on this</li><li>Two M2.5 x 8 screws fix it to the motor holder</li><li>Add the cable spool in front and the motor board tray behind</li><li>Motor board on 1 mm foam, pins forward. Two bars hold it down</li><li>Push the wires onto the pins now: G, 11, 10 and 9 (see step 5)</li></ol>
+<p class="watch">The holes for the bars and the spool are drawn, not yet tried on real parts.</p></div>
+</article>
+<article class="step" id="step-16">
+<video src="../media/guide/16-build-the-head-front.mp4" poster="../media/guide/16-build-the-head-front.jpg" width="960" height="540" preload="none" muted loop playsinline controls data-play aria-label="Step 16: Build the head front"></video>
+<div><h3>16. Build the head front</h3>
+<p class="need"><strong>You need:</strong> Head front, the Pi and screen from step 1, camera, 300 mm camera cable, four M2 x 6 screws.</p>
+<ol><li>Pull the screen off the Pi again. Lower it in, right edge first</li><li>Camera over its hole: four M2 x 6 screws. Not too tight</li><li>Plug the camera cable into the Pi now. You cannot reach it later</li><li>Press the Pi onto the screen, all 40 pins at once</li><li>Other end into the camera: slide it in, then close the clip</li></ol>
+<p class="watch">Power off, and hold the screen by its edges. The camera cable pulls out only after you lift its clip.</p></div>
+</article>
+<article class="step" id="step-17">
+<video src="../media/guide/17-join-the-head-front-to-the-frame.mp4" poster="../media/guide/17-join-the-head-front-to-the-frame.jpg" width="960" height="540" preload="none" muted loop playsinline controls data-play aria-label="Step 17: Join the head front to the frame"></video>
+<div><h3>17. Join the head front to the frame</h3>
+<p class="need"><strong>You need:</strong> Three M2.5 x 18 screws and one x 22, printed spacers, two M3 x 8 and two M3 x 12 screws.</p>
+<ol><li>Put the four long M2.5 screws and their spacers in the frame</li><li>Hold the front close and coil the spare cable on the spool</li><li>Push the front straight on. No cable may get pinched</li><li>Tighten the four long screws into the screen, a little each</li><li>Four M3 screws hold the front: two x 8 and two x 12</li></ol>
+<p class="watch">If a screw gets stiff, back it out and start again. Do not force it into the screen.</p></div>
+</article>
+<article class="step" id="step-18">
+<video src="../media/guide/18-plug-in-the-head.mp4" poster="../media/guide/18-plug-in-the-head.jpg" width="960" height="540" preload="none" muted loop playsinline controls data-play aria-label="Step 18: Plug in the head"></video>
+<div><h3>18. Plug in the head</h3>
+<p class="need"><strong>You need:</strong> Micro USB cable, the cables from the neck.</p>
+<ol><li>Pi power goes in at the top edge, from above</li><li>Micro USB into the motor board. Its other end goes to the Pi</li><li>Both USB plugs go in at his left side: motor board and sound</li><li>Nodding motor: orange to 10, red to 6 volts, brown to minus</li><li>6 volts must not touch the Pi or the motor board. Look once more</li><li>Now switch him on and try everything before you close him up</li></ol>
+<p class="watch">He is still open here on purpose. Try the screen, camera, sound, button and both motors before step 19.</p></div>
+</article>
+<article class="step" id="step-19">
+<video src="../media/guide/19-close-him-up.mp4" poster="../media/guide/19-close-him-up.jpg" width="960" height="540" preload="none" muted loop playsinline controls data-play aria-label="Step 19: Close him up"></video>
+<div><h3>19. Close him up</h3>
+<p class="need"><strong>You need:</strong> Head back, two side caps, white lines and camera ring, four M3 x 12 screws, a little glue.</p>
+<ol><li>Put the back on. No cable may stick out</li><li>Four M3 x 12 screws</li><li>Click on the side caps. They pull off again for the card and USB</li><li>Glue on the thin white lines: head, camera and base</li><li>Plug him in and say: Hey Clank</li></ol>
+<p class="watch">If the back does not close by itself, a cable is in the way. Do not press.</p></div>
+</article>
 </section>
 </main>
 <footer>
