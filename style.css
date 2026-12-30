@@ -21,7 +21,7 @@ img, video { display: block; max-width: 100%; height: auto; }
 .top [aria-current] { border-bottom: 2px solid var(--button); }
 .hero { position: relative; min-height: min(100svh, 56.25vw); display: flex; align-items: center; border-bottom: 2px solid var(--line); overflow: hidden; }
 .hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(14 15 17 / .82), rgb(14 15 17 / .6) 34%, transparent 60%); }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(14 15 17 / .82), rgb(14 15 17 / .6) 32%, transparent 50%); }
 .hero div { position: relative; z-index: 1; padding: 96px var(--edge) 48px; width: min(54%, 860px); }
 .hero p { font-size: clamp(18px, 1.7vw, 25px); line-height: 1.4; max-width: 27em; }
 .go { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 28px; }
@@ -29,6 +29,7 @@ img, video { display: block; max-width: 100%; height: auto; }
 .button:hover { background: #ff8250; color: #180a03; }
 .intro { padding: clamp(64px, 9vw, 130px) var(--edge); }
 .intro p { margin: 0; max-width: 26em; font-size: clamp(26px, 3.2vw, 44px); line-height: 1.25; letter-spacing: -.015em; }
+.intro .note { margin-top: 28px; font-size: 18px; line-height: 1.5; letter-spacing: 0; color: var(--soft); }
 .does { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--line); border-block: 2px solid var(--line); }
 .does article { background: var(--body); padding-bottom: 36px; }
 .does video { width: 100%; }
@@ -80,18 +81,18 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
 footer p { margin: 0; }
 footer p + p a { margin-right: 24px; }
 @media (max-width: 900px) {
-  .does { grid-template-columns: 1fr 1fr; }
-  .does article:last-child { grid-column: 1 / -1; }
+  .does { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
+  .does article { flex: 0 0 44%; scroll-snap-align: center; }
   .split, .two, .toc, .step { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
   .hero { display: block; padding-top: 72px; }
   .hero::after { display: none; }
-  .hero video { position: static; height: auto; aspect-ratio: 1; object-position: 84% 50%; }
+  .hero video { position: static; height: auto; aspect-ratio: 1; object-position: 90% 50%; }
   .hero div { width: auto; padding: 32px var(--edge) 48px; }
 }
 @media (max-width: 560px) {
-  .does { grid-template-columns: 1fr; }
+  .does article { flex-basis: 82%; }
   .top nav { gap: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
