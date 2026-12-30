@@ -12,3 +12,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 check.py
+      - uses: actions/checkout@v4
+        with:
+          repository: jon-lange/clank-bot
+          path: robot
+          sparse-checkout: hardware/build-guide/README.md
+          sparse-checkout-cone-mode: false
+      - run: python3 guide.py robot/hardware/build-guide/README.md --check

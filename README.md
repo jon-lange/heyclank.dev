@@ -8,7 +8,7 @@ from anyone else's server.
 | | |
 |---|---|
 | `index.html` | The front page |
-| `build/index.html` | The building guides |
+| `build/index.html` | The building guides. `guide.py` writes the steps |
 | `media/` | Clips from Clank's film. Copy `film.mp4` again when `hardware/pictures/clank.mp4` changes in the robot's repo |
 
 Look at it:
@@ -21,6 +21,12 @@ Check links, sizes and weight. GitHub runs this on every push:
 
 ```bash
 python3 check.py
+```
+
+The building guide is written once, in the robot's repo. Bring a change over here, and never edit those steps by hand:
+
+```bash
+python3 guide.py ../clank/hardware/build-guide/README.md
 ```
 
 A push to `main` puts it online.
