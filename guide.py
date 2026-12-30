@@ -38,12 +38,16 @@ def step(number, title, body):
     clip = re.search(r"!\[[^\]]*\]\((.*?)\.gif\)", body)[1]
     warning = re.sub(r"^> ?", "", "\n".join(re.findall(r"^>.*$", body, re.M)), flags=re.M)
     notes = "".join(f'<p class="watch">{rich(note)}</p>' for note in warning.split("\n\n"))
+    stills = "".join(
+        f'<img src="../media/guide/{name}.jpg" width="1500" height="1330" loading="lazy" style="width:100%;height:auto;margin-top:1.2rem;border-radius:12px" alt="{html.escape(alt)}">'
+        for alt, name in re.findall(r"!\[([^\]]*)\]\((.*?)\.png\)", body)
+    )
     return f"""<article class="step" id="step-{number}">
 <video src="../media/guide/{clip}.mp4" poster="../media/guide/{clip}.jpg" width="960" height="540" preload="none" muted loop playsinline controls data-play aria-label="Step {number}: {html.escape(title)}"></video>
 <div><h3>{number}. {html.escape(title, quote=False)}</h3>
 <p class="need"><strong>You need:</strong> {rich(need)}</p>
 {listed(numbered(body.split(".gif)")[1]))}
-{notes}</div>
+{stills}{notes}</div>
 </article>"""
 
 
