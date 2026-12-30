@@ -8,7 +8,6 @@ ROOT = pathlib.Path(__file__).resolve().parent
 PAGES = [ROOT / "index.html", ROOT / "build/index.html", ROOT / "404.html"]
 FIRST_LOAD = 400_000
 CLIP = 600_000
-FILM = 4_000_000
 problems = []
 
 
@@ -85,7 +84,7 @@ for page in pages.values():
         page.say(f"weighs {weight} bytes")
 
 for path in ROOT.glob("media/**/*.mp4"):
-    if path.stat().st_size > (FILM if path.stem == "film" else CLIP):
+    if path.stat().st_size > CLIP:
         problems.append(f"{path.name} is too heavy")
 for name in ("style.css", "play.js"):
     text = (ROOT / name).read_text()

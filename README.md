@@ -9,7 +9,7 @@ from anyone else's server.
 |---|---|
 | `index.html` | The front page |
 | `build/index.html` | The building guides. `guide.py` writes the steps |
-| `media/` | Clips from Clank's film. Copy `film.mp4` again when `hardware/pictures/clank.mp4` changes in the robot's repo |
+| `media/` | One short clip and its first picture for each thing he does. The robot's README shows the same ones as GIFs |
 
 Look at it:
 
