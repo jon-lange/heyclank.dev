@@ -52,6 +52,8 @@ td { text-align: right; padding-left: 20px; font-variant-numeric: tabular-nums; 
 .small { font-size: 16px; }
 .powered { padding: clamp(64px, 9vw, 130px) var(--edge) 0; }
 .powered p { max-width: 38em; }
+.powered figure { margin: 32px 0; max-width: 600px; }
+.powered video { width: 100%; height: auto; border-radius: 28px; }
 .privacy { padding: clamp(64px, 9vw, 130px) var(--edge); }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); margin: 40px 0; }
 .two h3 { border-top: 2px solid var(--line); padding-top: 18px; }
