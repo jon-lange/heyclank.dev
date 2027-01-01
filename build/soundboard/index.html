@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build the sound board</title>
+<meta name="description" content="Clank's ears and voice from two small boards and ten push-on wires, with a picture for every step.">
+<meta name="theme-color" content="#0e0f11">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Build the sound board">
+<meta property="og:description" content="Clank's ears and voice from two small boards and ten push-on wires, with a picture for every step.">
+<meta property="og:image" content="https://heyclank.dev/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<a class="name" href="../../"><img src="../../icon.svg" alt="" width="30" height="30">Clank</a>
+<nav aria-label="Main"><a href="../../build/" aria-current="true">Build him</a><a href="https://github.com/jon-lange/clank-bot">GitHub</a></nav>
+</header>
+<main id="main">
+<section class="plain">
+<h1>Build the sound board yourself</h1>
+<p class="lead">Clank's ears and voice, made from two small boards and ten push-on wires. No soldering. Plugged into USB, the two boards act as one sound card with two microphones and a speaker.</p>
+<p>This is the other way to do it. The <a href="https://github.com/jon-lange/clank-bot/blob/main/hardware/README.md#main-parts">main guide</a> uses a ready-made reSpeaker Lite. You need only one of the two.</p>
+<p><strong>Tested on the table, 1 January 2027.</strong> The wiring test passed all five parts: 48,000 samples a second, both microphones working, and a beep from the speaker that the microphones and a person heard. Then it showed up on a Mac as a USB sound card called "Clank sound", and it played and recorded speech. Not tried yet: on the robot's own computer, for many hours, and inside the closed base.</p>
+</section>
+<section class="guides" id="guides">
+<nav class="toc" aria-label="Steps">
+<div><h3>Find out which way round the board is</h3><ol><li><a href="#step-1">Lay both boards down</a></li><li><a href="#step-2">Find the hole that beeps</a></li><li><a href="#step-3">Two holes that stay silent</a></li></ol></div>
+<div><h3>Ground and power</h3><ol start="4"><li><a href="#step-4">First ground wire</a></li><li><a href="#step-5">Second ground wire</a></li><li><a href="#step-6">The 3.3 volt wire</a></li><li><a href="#step-7">The 5 volt wire</a></li><li><a href="#step-8">Check the 5 volt wire</a></li><li><a href="#step-9">Move the test lead</a></li><li><a href="#step-10">Check the 3.3 volt wire</a></li><li><a href="#step-11">First power</a></li></ol></div>
+<div><h3>The six signal wires</h3><ol start="12"><li><a href="#step-12">Blue and green</a></li><li><a href="#step-13">Purple, grey and brown</a></li><li><a href="#step-14">Orange</a></li><li><a href="#step-15">The last beep check</a></li><li><a href="#step-16">Pull out the test lead</a></li></ol></div>
+<div><h3>Test it, then load the program</h3><ol start="17"><li><a href="#step-17">Load the test</a></li><li><a href="#step-18">Read the test</a></li><li><a href="#step-19">Plug in the speaker</a></li><li><a href="#step-20">Load the real program</a></li></ol></div>
+<div><h3>Put both boards in the holder</h3><ol start="21"><li><a href="#step-21">The Pico and the speaker wire</a></li><li><a href="#step-22">The sound board, the right way round</a></li></ol></div>
+</nav>
+<h2>What you need</h2>
+<table class="facts"><thead><tr><th scope="col">Part</th><th scope="col">Need</th><th scope="col">Check</th></tr></thead><tbody><tr><td>Raspberry Pi Pico 2 W <strong>with header pins</strong></td><td>1</td><td>The pins must be soldered on already. Without them you have to solder</td></tr><tr><td>Seeed ReSpeaker 2-Mics Pi HAT <strong>V2.0</strong></td><td>1</td><td>The back must say V2.0. The older V1 has another sound chip and doesn't work</td></tr><tr><td>Jumper wires, socket on one end and pin on the other, 10 to 20 cm</td><td>11</td><td>Ten stay. One is a test lead</td></tr><tr><td>Micro USB <strong>data</strong> cable</td><td>1</td><td>Some cables only charge</td></tr><tr><td>Small <strong>8 ohm</strong>, 3 W speaker with a PH2.0 plug</td><td>1</td><td>Not 4 ohm: this board's amplifier is not made for it</td></tr><tr><td>Multimeter that can beep</td><td>1</td><td><strong>Not optional.</strong> It finds a wrong wire before the power does</td></tr><tr><td>The printed holder, <a href="https://github.com/jon-lange/clank-bot/raw/main/hardware/soundboard/holder.3mf">holder.3mf</a></td><td>1</td><td>About 47 minutes and 10 g of PETG, no support</td></tr><tr><td>M2 x 6 screws</td><td>2</td><td>The same two the reSpeaker Lite would use</td></tr><tr><td>Foam tape, about 1 mm thick</td><td>a little</td><td>Under the Pico</td></tr></tbody></table>
+<p>The Pico 2 W is the small computer. The sound board is the green one with two microphones. Boards that sit on a Raspberry Pi are called HATs, so that name is printed on it.</p>
+<h2>Four rules</h2>
+<ol><li><strong>Never add, move or pull a wire while USB is plugged in.</strong></li><li><strong>Never plug a cable into the sound board's own POWER socket.</strong> Power comes through the Pico.</li><li><strong>5 volts on a wrong pin destroys the board.</strong> Count twice, then do the beep checks.</li><li><strong>A check gives another answer than here? Don't plug in USB.</strong> Find the wire first.</li></ol>
+<h2>The ten wires</h2>
+<p>The colors are the ones in the pictures. Yours may differ: write them down. Count as the boards lie in step 1.</p>
+<table class="facts"><thead><tr><th scope="col">Wire</th><th scope="col">On the Pico</th><th scope="col">In the sound board</th></tr></thead><tbody><tr><td>Black, ground</td><td>Left, 3rd from the bottom (pin 23, GND)</td><td>Left column, 4th from the bottom (pin 34)</td></tr><tr><td>Black, ground</td><td>Left, 3rd from the top (pin 38, GND)</td><td>Left column, 3rd from the top (pin 6)</td></tr><tr><td>White, 3.3 volts</td><td>Left, 5th from the top (pin 36, 3V3)</td><td>Right column, top (pin 1)</td></tr><tr><td>Red, 5 volts</td><td>Left, top (pin 40, VBUS)</td><td>Left column, top (pin 2)</td></tr><tr><td>Blue, control</td><td>Right, 4th from the top (pin 4, GP2)</td><td>Right column, 2nd from the top (pin 3)</td></tr><tr><td>Green, control</td><td>Right, 5th from the top (pin 5, GP3)</td><td>Right column, 3rd from the top (pin 5)</td></tr><tr><td>Purple, clock</td><td>Left, 5th from the bottom (pin 25, GP19)</td><td>Right column, 3rd from the bottom (pin 35)</td></tr><tr><td>Grey, microphones</td><td>Left, 6th from the bottom (pin 26, GP20)</td><td>Left column, 2nd from the bottom (pin 38)</td></tr><tr><td>Brown, speaker</td><td>Left, 7th from the bottom (pin 27, GP21)</td><td>Left column, bottom (pin 40)</td></tr><tr><td>Orange, clock</td><td>Left, 4th from the bottom (pin 24, GP18)</td><td>Left column, 6th from the top (pin 12)</td></tr></tbody></table>
+<h2>Find out which way round the board is</h2>
+<article class="step" id="step-1">
+<a class="picture" href="../../media/soundboard/01-lay-them-down.png"><img src="../../media/soundboard/01-lay-them-down.png" width="1080" height="1220" loading="lazy" alt="Both boards upside down: the Pico with its pins up and USB at the top, the sound board with its black socket on the left"></a>
+<div><h3>1. Lay both boards down</h3>
+<ol><li>Nothing plugged in. Lay them on wood or paper, not on metal.</li><li>Turn the Pico over, pins up, its USB socket at the top.</li><li>Turn the sound board over, so you see the writing. The long black socket lies on the left.</li><li>The silver edge of the sound board's POWER socket is at the top.</li></ol>
+<p>Keep them like this. Left, right, top and bottom always mean this view.</p></div>
+</article>
+<article class="step" id="step-2">
+<a class="picture" href="../../media/soundboard/02-this-hole-beeps.png"><img src="../../media/soundboard/02-this-hole-beeps.png" width="1080" height="852" loading="lazy" alt="One probe on the silver edge, the other in a wire from the left column, third hole from the top: beep"></a>
+<div><h3>2. Find the hole that beeps</h3>
+<ol><li>Turn the multimeter to beep. Touch the two probes together: it beeps.</li><li>Push the pin of a spare wire into the left column, 3rd hole from the top.</li><li>Hold one probe on the silver edge at the top. Touch the other one inside the free end of the wire.</li><li>It must beep. This hole is ground, the shared minus of both boards.</li></ol></div>
+</article>
+<article class="step" id="step-3">
+<a class="picture" href="../../media/soundboard/03-these-stay-silent.png"><img src="../../media/soundboard/03-these-stay-silent.png" width="1080" height="852" loading="lazy" alt="The top row, left and then right: both must stay silent"></a>
+<div><h3>3. Two holes that stay silent</h3>
+<ol><li>Move the spare wire to the top row, left hole. It must stay silent.</li><li>Then the top row, right hole. Silent too.</li><li>One very short blip counts as silent.</li></ol>
+<p>Is it different? Then the board lies the other way round, or you counted from the wrong end. Check all eight holes:</p>
+<a class="picture" href="../../media/soundboard/03-all-the-beeping-holes.png"><img src="../../media/soundboard/03-all-the-beeping-holes.png" width="1080" height="1572" loading="lazy" alt="The eight holes that beep: left column 3, 7, 10, 15 and 17, right column 5, 13 and 20, counted from the top"></a>
+<p>Only these eight beep: left 3, 7, 10, 15 and 17, right 5, 13 and 20. Don't go on until yours match.</p></div>
+</article>
+<h2>Ground and power</h2>
+<p>Every wire goes the same way: the <strong>pin</strong> end into the sound board, the <strong>socket</strong> end onto the Pico.</p>
+<article class="step" id="step-4">
+<a class="picture" href="../../media/soundboard/04-first-ground-wire.png"><img src="../../media/soundboard/04-first-ground-wire.png" width="1080" height="850" loading="lazy" alt="Black wire from the left column, 4th hole from the bottom, to the Pico&#x27;s left pins, 3rd from the bottom"></a>
+<div><h3>4. First ground wire</h3>
+<ol><li>Pin end: left column, 4th hole from the bottom.</li><li>Before you go on, one probe on the silver edge, the other inside the free end. It must beep.</li><li>Socket end: the Pico's left pins, 3rd from the bottom.</li></ol></div>
+</article>
+<article class="step" id="step-5">
+<a class="picture" href="../../media/soundboard/05-second-ground-wire.png"><img src="../../media/soundboard/05-second-ground-wire.png" width="1080" height="850" loading="lazy" alt="Black wire from the left column, 3rd hole from the top, to the Pico&#x27;s left pins, 3rd from the top"></a>
+<div><h3>5. Second ground wire</h3>
+<ol><li>Pin end: left column, 3rd hole from the top. The free end must beep to the silver edge.</li><li>Socket end: the Pico's left pins, 3rd from the top.</li></ol></div>
+</article>
+<article class="step" id="step-6">
+<a class="picture" href="../../media/soundboard/06-3-volt-wire.png"><img src="../../media/soundboard/06-3-volt-wire.png" width="1080" height="850" loading="lazy" alt="White wire from the right column, top hole, to the Pico&#x27;s left pins, 5th from the top"></a>
+<div><h3>6. The 3.3 volt wire</h3>
+<ol><li>Pin end: <strong>right</strong> column, top hole.</li><li>Socket end: the Pico's left pins, 5th from the top. It says 3V3 beside it, not 3V3_EN. That one is the 4th and stays empty.</li></ol></div>
+</article>
+<article class="step" id="step-7">
+<a class="picture" href="../../media/soundboard/07-5-volt-wire.png"><img src="../../media/soundboard/07-5-volt-wire.png" width="1080" height="850" loading="lazy" alt="Red wire from the left column, top hole, to the very top of the Pico&#x27;s left pins"></a>
+<div><h3>7. The 5 volt wire</h3>
+<ol><li>Pin end: <strong>left</strong> column, top hole.</li><li>Socket end: the Pico's left pins, the very top one.</li></ol>
+<p class="watch"><strong>5 volts on a wrong pin destroys the board.</strong> Red goes left, white goes right. Look once more.</p></div>
+</article>
+<article class="step" id="step-8">
+<a class="picture" href="../../media/soundboard/08-check-the-5-volt-wire.png"><img src="../../media/soundboard/08-check-the-5-volt-wire.png" width="1080" height="870" loading="lazy" alt="Test lead in the left column, 2nd hole from the top. On the chip side of the Pico, the top right dot beeps and the 5th stays silent"></a>
+<div><h3>8. Check the 5 volt wire</h3>
+<ol><li>USB stays out. Push your spare wire into the left column, 2nd hole from the top. This is now the test lead.</li><li>Turn the Pico over, chip side up, USB at the top. The wires stay on. You touch the solder dots on its right edge.</li><li>One probe stays inside the free end of the test lead.</li><li>Top dot: beep. 5th dot: silent. Silver edge of the sound board: silent.</li><li>Now take the probe out of the test lead and hold it on the silver edge. The 3rd dot on the Pico must beep: that is ground.</li></ol></div>
+</article>
+<article class="step" id="step-9">
+<a class="picture" href="../../media/soundboard/09-put-in-the-test-lead.png"><img src="../../media/soundboard/09-put-in-the-test-lead.png" width="1080" height="992" loading="lazy" alt="Test lead in the right column, 9th hole from the top. To the silver edge it stays silent"></a>
+<div><h3>9. Move the test lead</h3>
+<ol><li>Move the test lead to the right column, 9th hole from the top.</li><li>One probe on the silver edge, one inside the free end. It must stay silent.</li></ol></div>
+</article>
+<article class="step" id="step-10">
+<a class="picture" href="../../media/soundboard/10-check-the-3-volt-wire.png"><img src="../../media/soundboard/10-check-the-3-volt-wire.png" width="1080" height="870" loading="lazy" alt="Test lead in the right column, 9th hole. The 5th dot on the Pico&#x27;s right edge beeps, the top one stays silent"></a>
+<div><h3>10. Check the 3.3 volt wire</h3>
+<ol><li>One probe stays inside the free end of the test lead.</li><li>5th dot on the Pico's right edge: beep.</li><li>Top dot: silent.</li></ol>
+<p class="watch">One line different? <strong>Don't plug in USB.</strong> Most likely the red and the white wire are swapped, or one hole off.</p></div>
+</article>
+<article class="step" id="step-11">
+<a class="picture" href="../../media/soundboard/11-measure-3-volts.png"><img src="../../media/soundboard/11-measure-3-volts.png" width="1080" height="992" loading="lazy" alt="Black probe on the silver edge, red probe inside the free end of the test lead: the meter shows 3.3"></a>
+<div><h3>11. First power</h3>
+<ol><li>Lay the Pico pins up again. No bare wire end may touch anything.</li><li>Turn the multimeter to V with the straight line.</li><li>Plug the USB cable into the <strong>Pico</strong> and your computer. Never into the sound board's POWER socket.</li><li>Black probe on the silver edge, red probe inside the free end. About 3.3 is right.</li><li><strong>Unplug USB.</strong></li></ol>
+<p class="watch">Something warm, a smell or another number? Unplug at once and check the four wires.</p><p class="watch">A new Pico may show a drive called RP2350 on your computer. Leave it for now.</p></div>
+</article>
+<h2>The six signal wires</h2>
+<p>USB is out. The test lead stays in.</p>
+<article class="step" id="step-12">
+<a class="picture" href="../../media/soundboard/12-blue-and-green.png"><img src="../../media/soundboard/12-blue-and-green.png" width="1080" height="850" loading="lazy" alt="Blue and green wires from the Pico&#x27;s right pins, 4th and 5th from the top, to the right column, 2nd and 3rd holes"></a>
+<div><h3>12. Blue and green</h3>
+<ol><li>Blue: right column, 2nd from the top. Then the Pico's <strong>right</strong> pins, 4th from the top.</li><li>Green: right column, 3rd from the top. Then the Pico's right pins, 5th from the top.</li></ol></div>
+</article>
+<article class="step" id="step-13">
+<a class="picture" href="../../media/soundboard/13-purple-grey-brown.png"><img src="../../media/soundboard/13-purple-grey-brown.png" width="1080" height="850" loading="lazy" alt="Purple, grey and brown wires from the Pico&#x27;s left pins, 5th, 6th and 7th from the bottom, to the three holes at the bottom of the sound board"></a>
+<div><h3>13. Purple, grey and brown</h3>
+<p>Count from the <strong>bottom</strong> on both boards.</p>
+<ol><li>Purple: right column, 3rd. Then the Pico's left pins, 5th.</li><li>Grey: left column, 2nd. Then the Pico's left pins, 6th.</li><li>Brown: left column, the last hole. Then the Pico's left pins, 7th.</li></ol>
+<p>The Pico's 4th pin from the bottom is still empty.</p></div>
+</article>
+<article class="step" id="step-14">
+<a class="picture" href="../../media/soundboard/14-orange-wire.png"><img src="../../media/soundboard/14-orange-wire.png" width="1080" height="850" loading="lazy" alt="Orange wire from the left column, 6th hole from the top, to the Pico&#x27;s left pins, 4th from the bottom"></a>
+<div><h3>14. Orange</h3>
+<ol><li>Pin end: left column, 6th hole from the <strong>top</strong>.</li><li>Socket end: the Pico's left pins, 4th from the <strong>bottom</strong>. That is the empty one.</li></ol></div>
+</article>
+<article class="step" id="step-15">
+<a class="picture" href="../../media/soundboard/15-last-beep-check.png"><img src="../../media/soundboard/15-last-beep-check.png" width="1080" height="1400" loading="lazy" alt="The Pico, chip side up. Six green dots: left 4th and 5th from the top, right 4th to 7th from the bottom. Three red dots: right 1st, 3rd and 5th from the top"></a>
+<div><h3>15. The last beep check</h3>
+<ol><li>USB is out. Turn the Pico over, chip side up, USB at the top. Meter on beep.</li><li>One probe on the top right dot, 5 volts. Touch the six green dots with the other probe. All silent.</li><li>The same from the 3rd dot, ground. All silent.</li><li>The same from the 5th dot, 3.3 volts. All silent.</li><li>Do step 10 once more. It must still be right.</li></ol>
+<p class="watch">A beep means a signal wire sits on power or ground. Don't plug in. Find it first.</p></div>
+</article>
+<article class="step" id="step-16">
+<a class="picture" href="../../media/soundboard/16-pull-the-test-lead.png"><img src="../../media/soundboard/16-pull-the-test-lead.png" width="1080" height="992" loading="lazy" alt="The test lead comes out of the right column, 9th hole. Ten wires stay"></a>
+<div><h3>16. Pull out the test lead</h3>
+<ol><li>Pull out the test lead.</li><li>Count: ten wires stay.</li></ol></div>
+</article>
+<h2>Test it, then load the program</h2>
+<article class="step" id="step-17">
+<a class="picture" href="../../media/soundboard/17-load-the-test.png"><img src="../../media/soundboard/17-load-the-test.png" width="1080" height="752" loading="lazy" alt="Hold the BOOTSEL button while you plug in USB, then drag clank-sound-check.uf2 onto the drive called RP2350"></a>
+<div><h3>17. Load the test</h3>
+<ol><li>Download <a href="https://github.com/jon-lange/clank-bot/raw/main/hardware/soundboard/firmware/clank-sound-check.uf2">clank-sound-check.uf2</a>.</li><li>Hold the white BOOTSEL button on the Pico. Keep holding it and plug USB into the <strong>Pico</strong>. Then let go.</li><li>A drive called RP2350 appears. Drag the file onto it.</li><li>The drive goes away by itself and the test starts. Your computer may complain about the drive. That is fine.</li></ol></div>
+</article>
+<article class="step" id="step-18">
+<a class="picture" href="../../media/soundboard/18-read-the-test.png"><img src="../../media/soundboard/18-read-the-test.png" width="1080" height="640" loading="lazy" alt="A good test: parts 1 to 4 say ok, and in part 5 the microphones hear the beep"></a>
+<div><h3>18. Read the test</h3>
+<ol><li>On a Mac, open Terminal and type <code>cat /dev/cu.usbmodem*</code>. On Linux, type <code>cat /dev/ttyACM*</code>.</li><li>The test has five parts and starts again every five seconds.</li><li>Without a speaker, part 5 says that the microphones did not hear the beep. That comes next.</li><li>Press Control and C to stop reading. <strong>Unplug USB before you touch a wire.</strong></li></ol>
+<p>It says STOP when something is wrong, and names the wire:</p>
+<table class="facts"><thead><tr><th scope="col">It says</th><th scope="col">Look at</th></tr></thead><tbody><tr><td>GP2 and GP3 are both low</td><td>White and black, then red</td></tr><tr><td>GP2 is low</td><td>Blue</td></tr><tr><td>GP3 is low</td><td>Green</td></tr><tr><td>The sound chip does not answer</td><td>Red. Then see if blue and green are swapped</td></tr><tr><td>This is the older V1 board</td><td>No wire helps. You need V2.0</td></tr><tr><td>No clock arrives</td><td>Orange and purple</td></tr><tr><td>GP18 is still</td><td>Orange</td></tr><tr><td>GP19 is still</td><td>Purple</td></tr><tr><td>GP18 and GP19 are swapped</td><td>Orange and purple</td></tr><tr><td>GP20 and GP21 are swapped</td><td>Grey and brown</td></tr><tr><td>The sound board stopped answering</td><td>A loose wire</td></tr></tbody></table>
+<p>Three more don't stop the test:</p>
+<table class="facts"><thead><tr><th scope="col">It says</th><th scope="col">Look at</th></tr></thead><tbody><tr><td>NOTHING ARRIVES, in part 4</td><td>Grey</td></tr><tr><td>its output does not start</td><td>Red</td></tr><tr><td>The microphones did not hear it, with the speaker in</td><td>The speaker plug and brown</td></tr></tbody></table>
+<p>Nothing on the screen at all? Try another USB cable. Many only charge.</p></div>
+</article>
+<article class="step" id="step-19">
+<a class="picture" href="../../media/soundboard/19-plug-in-the-speaker.png"><img src="../../media/soundboard/19-plug-in-the-speaker.png" width="1080" height="992" loading="lazy" alt="The speaker goes into the short white socket with 2 pins, next to the round black one. Not into the two with 4 pins"></a>
+<div><h3>19. Plug in the speaker</h3>
+<ol><li><strong>USB is out.</strong> Multimeter on Ω, one probe on each contact of the speaker's plug. About 6 to 9 is right. Lower? Don't use this speaker here.</li><li>Push the plug into the short white socket with <strong>2</strong> pins, next to the round black headphone socket. It fits one way only.</li><li>Not into the two sockets with 4 pins. They carry power.</li><li>Plug in USB and read the test again, as in step 18. You hear one soft beep, and part 5 says <code>the microphones heard it</code>.</li></ol>
+<p class="watch">No speaker wire may touch ground or bare metal.</p></div>
+</article>
+<article class="step" id="step-20">
+<a class="picture" href="../../media/soundboard/20-clank-sound.png"><img src="../../media/soundboard/20-clank-sound.png" width="1080" height="560" loading="lazy" alt="Sound settings with Clank sound picked as output and as input"></a>
+<div><h3>20. Load the real program</h3>
+<ol><li>Download <a href="https://github.com/jon-lange/clank-bot/raw/main/hardware/soundboard/firmware/clank-sound.uf2">clank-sound.uf2</a>.</li><li>Unplug USB. Hold BOOTSEL, plug in, let go, and drag the file onto RP2350, as in step 17.</li><li>Open the sound settings of your computer. Pick <strong>Clank sound</strong> as output and as input.</li><li>Play something, then record your voice.</li></ol>
+<p><code>cat /dev/cu.usbmodem*</code> now shows one line a second. <code>codec found, ready</code> means all is well.</p></div>
+</article>
+<h2>Put both boards in the holder</h2>
+<p>Print <a href="https://github.com/jon-lange/clank-bot/raw/main/hardware/soundboard/holder.3mf">holder.3mf</a> in PETG, flat side down, as the file opens. It was made for a Bambu P1S, like <a href="https://github.com/jon-lange/clank-bot/blob/main/hardware/README.md#print">the other parts</a>.</p>
+<article class="step" id="step-21">
+<a class="picture" href="../../media/soundboard/21-speaker-wire.png"><img src="../../media/soundboard/21-speaker-wire.png" width="1080" height="912" loading="lazy" alt="The holder from above: the speaker&#x27;s plug comes up through the triangle"></a>
+<div><h3>21. The Pico and the speaker wire</h3>
+<ol><li>Unplug USB and the speaker.</li><li>Put small pieces of foam tape where the Pico will lie. Keep them off its solder dots.</li><li>Lay the Pico in, pins up. Its far end slides under the two small hooks. Its USB socket points to the end with the two slots.</li><li>Bring the speaker's plug up from below, through the triangle.</li><li>Plug it into the same 2-pin socket.</li></ol></div>
+</article>
+<article class="step" id="step-22">
+<a class="picture" href="../../media/soundboard/22-right-way-round.png"><img src="../../media/soundboard/22-right-way-round.png" width="1080" height="960" loading="lazy" alt="Right: the wires point in over the Pico, the white sockets face out at the bottom, two screws in the top corners"></a>
+<div><h3>22. The sound board, the right way round</h3>
+<ol><li>Wires point <strong>in</strong>, over the Pico.</li><li>White sockets face <strong>out</strong>, at the bottom edge.</li><li>The end with the headphone socket sits on the same side as the Pico's USB plug.</li><li>Set the lower corners into the two slots.</li><li>Two M2 x 6 screws, one in each top corner. Just snug.</li></ol>
+<p>If you see the white sockets from the Pico's side, turn the board over:</p>
+<a class="picture" href="../../media/soundboard/22-wrong-way-round.png"><img src="../../media/soundboard/22-wrong-way-round.png" width="1080" height="912" loading="lazy" alt="Wrong: the white sockets face the Pico"></a>
+<ol start="6"><li>Look at all ten wires. Did one slip off? Do step 15 again before you plug in USB.</li></ol>
+<p>On the base, this holder takes the place of the sound board holder and the fuse tray in <a href="../#step-14">step 14</a>. It uses the same two M2.5 x 6 screws and the same two raised bumps on the deck. The fuse goes on its flat front with foam tape. Nobody has closed the base over it yet.</p></div>
+</article>
+<h2>The program</h2>
+<p><code>firmware/</code> holds the source, in Rust, under the <a href="https://github.com/jon-lange/clank-bot/blob/main/LICENSE">Apache 2.0 license</a> like the rest. With <a href="https://rustup.rs">Rust</a> installed, <code>firmware/build.sh</code> runs the tests and makes both <code>.uf2</code> files. <code>firmware/test.sh</code> only checks. <a href="https://github.com/jon-lange/clank-bot/blob/main/hardware/soundboard/holder.part.txt">holder.part.txt</a> is the holder's 3D model.</p>
+</section>
+</main>
+<footer>
+<p>Free and open source, by <a href="https://github.com/jon-lange">Jon Lange</a>.</p>
+<p><a href="https://github.com/jon-lange/clank-bot">GitHub</a><a href="https://x.com/heyjonlange">X</a><a href="https://github.com/jon-lange/clank-bot/blob/main/docs/help.md">Get help</a></p>
+</footer>
+</body>
+</html>

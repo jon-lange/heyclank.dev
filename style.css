@@ -71,6 +71,16 @@ td { text-align: right; padding-left: 20px; font-variant-numeric: tabular-nums; 
 .step { display: grid; grid-template-columns: 3fr 2fr; gap: clamp(24px, 4vw, 64px); align-items: start; margin-top: clamp(56px, 7vw, 96px); scroll-margin-top: 24px; }
 .step video { width: 100%; border-radius: 20px; border: 2px solid var(--ink); background: #000; }
 .step img { width: 100%; height: auto; margin-top: 1.2rem; border-radius: 12px; }
+.step .picture, .guides > .picture { display: block; }
+.step > .picture img { margin-top: 0; border: 2px solid var(--ink); border-radius: 20px; }
+.guides > * + h2 { margin-top: clamp(80px, 10vw, 150px); }
+.guides > ol { max-width: 58ch; padding-left: 24px; }
+.guides > ol li { margin-top: 8px; }
+.toc:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.facts { max-width: 1000px; }
+.facts td { text-align: left; padding-left: 0; }
+.facts th:not(:last-child), .facts td:not(:last-child) { padding-right: 20px; }
+.facts thead th { border-top: 0; }
 .step h3 { font-size: clamp(26px, 2.6vw, 38px); }
 .step ol { margin: 16px 0 0; padding-left: 24px; }
 .step li { margin-top: 6px; }
@@ -85,6 +95,7 @@ td { text-align: right; padding-left: 20px; font-variant-numeric: tabular-nums; 
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; border-top: 2px solid var(--line); padding: 32px var(--edge) 48px; }
 footer p { margin: 0; }
 footer p + p a { margin-right: 24px; }
+@media (min-width: 901px) { .step > .picture { position: sticky; top: 24px; } }
 @media (max-width: 900px) {
   .does { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
   .does article { flex: 0 0 44%; scroll-snap-align: center; }
@@ -99,5 +110,7 @@ footer p + p a { margin-right: 24px; }
 @media (max-width: 560px) {
   .does article { flex-basis: 82%; }
   .top nav { gap: 20px; }
+  .facts { font-size: 16px; line-height: 1.4; }
+  .facts th:not(:last-child), .facts td:not(:last-child) { padding-right: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

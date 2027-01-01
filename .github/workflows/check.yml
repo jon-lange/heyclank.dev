@@ -16,6 +16,10 @@ jobs:
         with:
           repository: jon-lange/clank-bot
           path: robot
-          sparse-checkout: hardware/build-guide/README.md
+          sparse-checkout: |
+            /hardware/build-guide/*.md
+            /hardware/build-guide/*.png
+            /hardware/soundboard/*.md
+            /hardware/soundboard/*.png
           sparse-checkout-cone-mode: false
       - run: python3 guide.py robot/hardware/build-guide/README.md --check

@@ -5,7 +5,7 @@ import sys
 from html.parser import HTMLParser
 
 ROOT = pathlib.Path(__file__).resolve().parent
-PAGES = [ROOT / "index.html", ROOT / "build/index.html", ROOT / "404.html"]
+PAGES = [ROOT / "index.html", ROOT / "build/index.html", ROOT / "build/soundboard/index.html", ROOT / "404.html"]
 FIRST_LOAD = 400_000
 CLIP = 600_000
 problems = []
@@ -40,6 +40,8 @@ class Page(HTMLParser):
             self.say(f"{has.get('src')} has no size")
         if tag == "img" and "alt" not in has:
             self.say(f"{has.get('src')} has no alt text")
+        if tag == "img" and "media/" in has.get("src", "") and has.get("loading") != "lazy":
+            self.say(f"{has['src']} must load only when seen")
         if tag == "video" and (has.get("preload") != "none" or not {"muted", "playsinline", "poster", "aria-label"} <= has.keys() or "autoplay" in has):
             self.say(f"{has.get('src')} must be muted, inline, described, with a poster, and load only when seen")
         if tag != "video" and has.get("loading") != "lazy" and has.get("src"):
@@ -74,6 +76,8 @@ for page in pages.values():
             page.say(f"{address} must be relative or https")
             continue
         found = page.file(address) if address.split("#")[0] else page.path
+        if (ROOT / "media") in found.parents and found.is_file():
+            continue
         if found not in pages:
             page.say(f"{address} leads nowhere")
         elif "#" in address and address.split("#")[1] not in pages[found].ids:

@@ -9,6 +9,7 @@ from anyone else's server.
 |---|---|
 | `index.html` | The front page |
 | `build/index.html` | The building guides. `guide.py` writes the steps |
+| `build/soundboard/index.html` | How to build the sound board yourself. `guide.py` writes this one too |
 | `media/` | One short clip and its first picture for each thing he does. The robot's README shows the same ones as GIFs |
 
 Look at it:
@@ -23,7 +24,8 @@ Check links, sizes and weight. GitHub runs this on every push:
 python3 check.py
 ```
 
-The building guide is written once, in the robot's repo. Bring a change over here, and never edit those steps by hand:
+Both guides are written once, in the robot's repo. Bring a change over here, and never edit those steps by hand. The one
+for the sound board comes along by itself:
 
 ```bash
 python3 guide.py ../clank/hardware/build-guide/README.md
