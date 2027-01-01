@@ -70,6 +70,7 @@ td { text-align: right; padding-left: 20px; font-variant-numeric: tabular-nums; 
 .toc li { padding: 4px 0; }
 .step { display: grid; grid-template-columns: 3fr 2fr; gap: clamp(24px, 4vw, 64px); align-items: start; margin-top: clamp(56px, 7vw, 96px); scroll-margin-top: 24px; }
 .step video { width: 100%; border-radius: 20px; border: 2px solid var(--ink); background: #000; }
+.step img { width: 100%; height: auto; margin-top: 1.2rem; border-radius: 12px; }
 .step h3 { font-size: clamp(26px, 2.6vw, 38px); }
 .step ol { margin: 16px 0 0; padding-left: 24px; }
 .step li { margin-top: 6px; }

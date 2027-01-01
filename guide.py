@@ -2,11 +2,15 @@ import html
 import pathlib
 import posixpath
 import re
+import shutil
+import struct
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent
 PAGE = ROOT / "build/index.html"
 REPO = "https://github.com/jon-lange/clank-bot/blob/main/"
+GUIDE = pathlib.Path(sys.argv[1])
+STILLS = ROOT / "media/guide"
 SECTION = re.compile(r'<section class="guides".*?</section>', re.S)
 
 
@@ -33,15 +37,17 @@ def listed(items, start=""):
     return f"<ol{start}>" + "".join(f"<li>{item}</li>" for item in items) + "</ol>"
 
 
+def still(alt, name):
+    width, height = struct.unpack(">II", (GUIDE.parent / name).read_bytes()[16:24])
+    return f'<img src="../media/guide/{name}" width="{width}" height="{height}" loading="lazy" alt="{html.escape(alt)}">'
+
+
 def step(number, title, body):
     need = re.search(r"\*\*You need:\*\* (.*?)\n\n", body, re.S)[1]
     clip = re.search(r"!\[[^\]]*\]\((.*?)\.gif\)", body)[1]
     warning = re.sub(r"^> ?", "", "\n".join(re.findall(r"^>.*$", body, re.M)), flags=re.M)
     notes = "".join(f'<p class="watch">{rich(note)}</p>' for note in warning.split("\n\n"))
-    stills = "".join(
-        f'<img src="../media/guide/{name}.jpg" width="1500" height="1330" loading="lazy" style="width:100%;height:auto;margin-top:1.2rem;border-radius:12px" alt="{html.escape(alt)}">'
-        for alt, name in re.findall(r"!\[([^\]]*)\]\((.*?)\.png\)", body)
-    )
+    stills = "".join(still(*found) for found in re.findall(r"!\[([^\]]*)\]\((.*?\.png)\)", body))
     return f"""<article class="step" id="step-{number}">
 <video src="../media/guide/{clip}.mp4" poster="../media/guide/{clip}.jpg" width="960" height="540" preload="none" muted loop playsinline controls data-play aria-label="Step {number}: {html.escape(title)}"></video>
 <div><h3>{number}. {html.escape(title, quote=False)}</h3>
@@ -76,8 +82,10 @@ def section(text):
 
 
 old = PAGE.read_text()
-new = SECTION.sub(lambda _: section(pathlib.Path(sys.argv[1]).read_text()), old)
+new = SECTION.sub(lambda _: section(GUIDE.read_text()), old)
 if "--check" in sys.argv:
     print("the guide matches the robot's repo" if new == old else "run guide.py: the guide differs from the robot's repo")
     sys.exit(new != old)
 PAGE.write_text(new)
+for name in re.findall(r"\]\((.*?\.png)\)", GUIDE.read_text()):
+    shutil.copyfile(GUIDE.parent / name, STILLS / name)
